@@ -85,12 +85,12 @@ dialog button:focus-visible{outline-color:var(--foil);outline-offset:-4px}
 dialog:not([open]){display:none}dialog[open]{position:fixed;inset:0;margin:auto;z-index:20}@supports not selector(:modal){dialog[open]{height:fit-content;box-shadow:0 0 0 120vh #080513cb}}</style>
 </head>
 <body>
-<main id="scene" aria-label="银白色粒子圣诞树，可拖动旋转或双指缩放。点树顶的星星，看看会发生什么。">
+<main id="scene" aria-label="银白色粒子圣诞树，可拖动旋转或双指缩放。点树顶星星切换雪晶、星环与烟花，轻点夜空划出流星。">
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="tree" aria-hidden="true"></canvas>
 <canvas id="front" aria-hidden="true"></canvas>
 <section id="code" aria-hidden="true"><header>bangbang.js</header></section>
-<button id="star" aria-label="点亮星空，送你一句祝福" title="点一下星星"></button>
+<button id="star" aria-label="轻点星星 · 六角雪晶" title="点一下星星"></button>
 <div id="message" aria-live="polite"></div>
 </main>
 <button id="letter" aria-haspopup="dialog" aria-controls="card">
@@ -118,7 +118,7 @@ const PI=Math.PI,TAU=2*PI,{sin,cos,pow,min,max,abs,sqrt,floor}=Math;
 let seed=241225;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 const gauss=()=>rand()+rand()+rand()-1.5,clamp=x=>max(0,min(1,x)),smooth=(a,b,v)=>{let x=clamp((v-a)/(b-a));return x*x*(3-2*x)};
-const constellation=[[-194,206],[-37,417],[-14,435],[-111,452],[283,216],[131,295],[-153,476],[-65,284],[-82,338],[287,463],[227,539],[286,226],[-287,449],[128,495],[-152,424],[151,271],[-44,434],[-71,498],[199,168],[-156,455],[-81,466],[174,217],[171,321],[-257,326],[46,470],[-116,480],[192,502],[158,281],[-184,324],[-130,436],[185,496],[191,189],[287,235],[-243,308],[-34,311],[-28,437],[-128,494],[-172,177],[119,188],[-79,256],[-68,341],[-169,444],[-57,466],[7,489],[-109,498],[158,500],[-36,174],[86,268],[158,315],[-43,196],[-103,201],[66,230],[-164,347],[131,182],[39,254],[-113,263],[117,280],[-106,316],[25,460],[84,487],[-33,200],[124,255],[-156,466],[263,548],[123,287],[68,432],[114,449],[254,171],[2,224],[-52,239],[4,240],[282,252],[262,270],[-82,300],[-194,342],[-24,428],[97,484],[9,141],[-96,253],[110,262],[-89,317],[-116,385],[-264,493],[142,506],[267,564],[-62,253],[69,266],[-90,342],[28,420],[120,487],[144,492],[153,503],[157,200],[91,238],[-51,253],[-92,267],[79,269],[-43,412],[123,499],[-18,490],[168,492],[-31,229],[-75,292],[181,331],[-162,377],[-153,442],[123,457],[63,476],[69,486],[103,486],[-19,202],[277,203],[-126,246],[275,260],[-81,353],[107,493],[218,499],[220,535],[-151,540],[176,198],[-146,280],[213,300],[-148,210],[-153,217],[-77,229],[211,252],[-75,262],[153,277],[-297,408],[-51,420],[-31,422],[-125,459],[148,478],[-147,484],[-137,491],[235,150],[-65,370],[221,374],[12,399],[-146,427],[-24,461],[150,493],[-147,524],[75,526],[-260,285],[118,348],[104,206],[197,335],[224,134],[-89,352],[-237,360],[150,470],[196,126],[-5,149],[26,188],[-91,208],[106,239],[-296,370],[-158,392],[234,396],[0,429],[254,456],[178,493],[-1,497],[80,581],[79,113],[152,246],[24,247],[108,252],[205,252],[144,269],[-229,273],[-162,273],[-266,300],[175,526],[92,573],[211,230],[120,239],[40,263],[176,294],[139,468],[-24,479],[133,486],[97,490],[59,205],[137,218],[75,226],[214,247],[-97,329],[-164,363],[-32,391],[-57,394],[53,497],[-214,508],[-79,387],[97,446],[-10,160],[-53,218],[89,263],[-137,264],[184,228],[-210,232],[-78,235],[51,259],[257,400],[-202,422],[-81,452],[-48,407],[160,511],[197,525],[-65,601],[-89,121],[214,357],[-56,405],[-4,442],[9,451],[139,461],[-24,181],[38,419],[-42,470],[-10,473],[27,504],[-92,112],[-108,177],[-52,192],[-40,216],[-101,242],[-104,268],[-85,369],[-215,395],[-69,408],[-100,465],[41,479],[157,491],[-52,496],[62,264],[-61,385],[143,482],[184,507],[135,522],[219,109],[99,193],[-156,306],[-88,326],[55,189],[164,272],[-102,303],[-27,385],[-256,402],[81,440],[253,444],[-35,447],[12,456],[17,475],[89,165],[-61,217],[-179,283],[243,283],[142,304],[-253,345],[-75,364],[-68,365],[-53,367],[-9,404],[104,216],[-69,250],[-71,352],[-143,421],[253,468],[-54,480],[152,70],[210,150],[154,158],[30,160],[-49,228],[-210,367],[15,415],[36,485],[36,132],[72,190],[198,245],[-64,305],[-174,321],[-66,357],[63,482],[118,493],[4,402],[172,507],[83,509],[179,521],[285,244],[-49,268],[-121,439],[-42,494],[256,542],[178,157],[268,188],[140,198],[-246,446],[146,465],[73,480],[133,502],[144,513],[247,538],[-152,555],[-140,582],[123,158],[196,180],[122,196],[8,135],[99,160],[214,239],[-117,267],[-57,436],[20,486],[241,488],[19,496],[-90,499],[51,517],[272,520],[-57,247],[141,260],[48,500],[65,137],[219,144],[-199,240],[-152,302],[-188,313],[-162,329],[-181,407],[62,433],[104,446],[-87,467],[211,530],[206,127],[91,135],[62,375],[149,484],[235,535],[197,155],[35,224],[-85,332],[-152,405],[64,468],[107,73],[-184,192],[201,221],[-8,236],[-236,241],[-216,243],[112,271],[-135,409],[148,522],[83,158],[105,224],[83,242],[-235,287],[-52,401],[31,449],[-4,188],[184,195],[-180,203],[-221,253],[88,257],[-68,258],[-187,287],[-211,386],[-28,408],[-90,453],[128,460],[-33,462],[83,496],[185,92],[61,104],[119,228],[-233,281],[-102,310],[-256,370],[-53,432],[19,517],[186,315],[-77,344],[-29,453],[37,188],[-20,232],[-82,264],[-240,299],[-100,316],[-32,493],[181,567],[145,600],[189,614],[17,188],[52,472],[4,474],[-29,191],[280,209],[-80,277],[-152,294],[-87,307],[-163,312],[244,419],[231,494],[-88,601],[140,518],[185,80],[102,184],[-211,221],[179,222],[-137,428],[133,463],[39,510],[-102,614],[268,617],[-139,144],[-41,376],[2,486],[31,589],[-126,592],[-30,86],[167,200],[-166,249],[135,262],[-237,269],[-138,270],[-99,288],[-115,289],[-52,378],[-106,446],[127,486],[117,516],[-149,532],[-25,173],[-59,240],[-90,336],[-53,387],[200,530],[142,574],[140,93],[224,123],[0,161],[-69,227],[191,236],[110,246],[203,344],[113,490],[99,530],[-225,538],[55,585],[-17,597],[165,104],[-133,286],[-9,439],[-277,471],[17,126],[269,265],[118,251],[-166,416],[51,429],[249,593],[-109,598],[241,630],[-21,639],[110,84],[52,480],[-61,497],[-113,271],[-101,296],[-248,325],[145,334],[209,354],[-150,435],[-74,460],[-139,508],[267,556],[109,578],[6,593],[154,651],[55,211],[-177,228],[-163,371],[-47,427],[-41,600],[256,624],[-70,170],[-29,178],[-52,207],[32,251],[-64,376],[-70,474],[-5,489],[15,244],[127,291],[196,342],[88,529],[-169,580],[79,234],[194,241],[-26,321],[-285,334],[-251,335],[215,364],[-19,432],[93,442],[-109,473],[136,299],[187,218],[102,243],[-192,301],[-164,356],[3,447],[-134,501],[119,529],[227,552],[225,613],[58,158],[-26,419],[142,473],[-100,499],[220,636],[148,199],[-42,385],[-157,161],[-33,164],[86,247],[-104,261],[-97,306],[-15,225],[159,260],[149,309],[-63,333],[-39,440],[87,441],[194,530],[-62,235],[45,257],[-25,471],[-65,628],[145,191],[-225,263],[-70,287],[-143,295],[-261,307],[164,515],[207,94],[207,226],[39,425],[-36,485],[34,464],[12,486],[106,232],[-160,319],[-66,325],[-255,357],[-53,413],[249,478],[98,653],[145,233],[-253,284],[-100,322],[-75,397],[197,86],[15,160],[-93,273],[-224,373],[41,536],[43,587],[192,644],[-38,225],[-33,302],[110,531],[-202,219],[117,454],[65,505],[8,507],[188,156],[132,197],[-123,278],[-97,280],[-241,356],[227,385],[-143,488],[172,501],[-53,601],[262,180],[68,216],[-128,269],[-94,362],[81,476],[43,651],[-196,397],[21,411],[249,432],[-155,449],[-118,596],[180,636],[86,192],[166,208],[-111,302],[-93,463],[-143,516],[31,114],[-49,234],[133,251],[129,258],[-103,370],[-127,398],[-15,418],[-123,487],[-246,516],[227,533],[104,654],[246,161],[-162,306],[-246,316],[235,376],[-137,599],[-18,170],[194,185],[68,191],[171,199],[-42,219],[-36,308],[-158,310],[123,453],[-81,499],[204,153],[-41,193],[-81,237],[-76,238],[284,249],[1,286],[174,290],[156,303],[-38,311],[-20,328],[-148,430],[-103,467],[-61,468],[116,487],[-22,492],[181,495],[-117,497],[204,527],[242,537],[267,560],[160,571],[259,618],[221,620],[131,69],[225,130],[200,150],[-12,157],[33,158],[-66,189],[4,189],[181,197],[152,201],[38,222],[-4,223],[152,304],[-88,360],[17,454],[-26,458],[51,485],[55,485],[136,504],[133,525],[218,530],[-148,570],[95,146],[114,195],[97,224],[-64,227],[-72,229],[285,239],[123,241],[121,253],[278,256],[57,261],[-84,289],[-30,313],[-76,359],[-80,383],[15,397],[-6,445],[-86,454],[131,458],[-23,475],[68,478],[-14,488],[-132,492],[174,493],[56,495],[-132,497],[3,497],[56,499],[63,522],[185,524],[262,577],[56,207],[-39,212],[37,227],[149,248],[-32,308],[-79,340],[-148,413],[-63,420],[127,454],[-97,467],[-13,471],[67,489],[-37,494],[252,540],[-199,560],[25,118],[-27,183],[273,196],[-35,230],[-48,239],[-51,271],[-184,332],[-252,340],[-89,356],[-63,380],[-25,439],[-29,441],[-92,457],[143,460],[42,469],[71,483],[171,490],[-125,492],[-67,497],[196,501],[100,513],[181,517],[209,533],[230,541],[-117,128],[221,141],[282,212],[194,310],[-79,391],[-42,428],[-60,438],[137,458],[29,460],[-157,462],[-10,477],[-20,478],[32,485],[29,495],[265,552],[264,620],[-43,200],[19,224],[-122,496],[-28,638],[86,123],[11,138],[94,157],[104,157],[182,224],[116,226],[53,256],[-227,270],[-175,278],[155,313],[-77,367],[-137,432],[72,433],[65,435],[-2,445],[110,451],[-103,463],[58,475],[-1,481],[112,173],[-39,190],[126,197],[153,197],[285,222],[-44,223],[-45,234],[-252,263],[171,283],[-266,296],[-263,298],[217,300],[-119,387],[-60,405],[-45,446],[-88,450],[9,492],[-126,497],[132,520],[102,532],[5,137],[97,163],[199,164],[108,173],[199,224],[188,232],[284,233],[-87,245],[-109,252],[229,291],[-260,292],[90,361],[-166,377],[-161,385],[-63,389],[-29,393],[-55,429],[-45,430],[21,457],[-155,470],[37,479],[13,490],[-73,495],[70,107],[30,156],[61,160],[-21,176],[32,226],[51,227],[-112,259],[-99,332],[-65,343],[-191,344],[-292,351],[-165,351],[-62,359],[-56,365],[12,407],[53,426],[-122,444],[-70,444],[-92,450],[-21,459],[-100,469],[259,545],[265,615],[-77,196],[121,225],[-271,308],[-191,311],[-164,380],[14,402],[-151,409],[-21,426],[-152,438],[-171,447],[-77,449],[-21,463],[47,485],[185,520],[-144,522],[128,527],[-35,393],[-150,479],[-10,490],[-3,500],[222,117],[-16,162],[198,175],[-45,193],[103,195],[183,217],[-165,223],[203,224],[154,249],[215,297],[182,315],[36,387],[-131,432],[-167,447],[60,486],[114,514],[11,144],[100,173],[187,193],[119,198],[144,199],[-37,209],[-165,275],[-23,325],[192,325],[-12,393],[-157,396],[239,407],[65,430],[-79,469],[-6,484],[44,499],[-74,500],[-152,548],[181,155],[-7,186],[136,198],[72,232],[-238,291],[181,305],[-203,354],[211,359],[-208,388],[-143,580],[181,159],[-105,179],[-233,243],[28,249],[253,276],[30,464],[187,528],[67,583],[74,653],[81,147],[-161,324],[-164,343],[216,354],[-213,383],[247,421],[76,438],[47,458],[30,477],[268,621],[175,71],[222,137],[258,175],[259,272],[-241,304],[219,371],[203,561],[256,584],[214,102],[36,252],[97,305],[105,306],[195,332],[-159,352],[-167,441],[96,532],[271,615],[174,648],[199,139],[67,140],[167,158],[-65,244],[266,269],[112,308],[216,147],[-1,149],[-3,164],[-129,208],[151,220],[-111,227],[101,305],[-42,310],[-167,345],[-83,378],[-73,414],[276,430],[-125,438],[-148,528],[124,528],[94,579],[140,158],[121,161],[45,195],[-28,318],[-120,383],[-151,473],[171,517],[167,101],[117,184],[-20,317],[-17,467],[-40,473],[28,485],[-113,497],[18,591],[192,110],[-108,181],[-36,188],[-149,271],[-190,291],[-113,387],[197,121],[-35,204],[236,287],[-163,339],[-297,379],[-208,384],[-155,399],[-146,417],[61,429],[33,496],[76,496],[-145,577],[177,314],[244,620],[22,134],[-34,185],[-232,277],[-41,398],[106,449],[-141,511],[125,576],[-99,600],[-20,167],[-245,276],[-285,311],[-258,330],[230,554],[265,567],[100,169],[73,222],[200,337],[-289,343],[224,372],[3,408],[-254,412],[-188,434],[15,439],[253,464],[69,496],[-216,505],[83,579],[253,619],[163,642],[94,81],[68,135],[-3,146],[266,185],[-26,189],[-6,291],[-260,324],[-68,350],[-125,434],[7,448],[285,460],[251,471],[-136,505],[95,571],[239,603],[207,617],[199,159],[-208,229],[-1,473],[-46,495],[-133,588],[233,153],[-90,235],[-223,258],[24,393],[98,579],[-143,584],[-5,595],[-217,380],[-105,456],[288,479],[-184,544],[188,116],[199,124],[129,203],[-41,256],[-249,344],[191,219],[-273,311],[-293,428],[72,437],[11,475],[-95,499],[-123,167],[-296,366],[236,491],[81,82],[216,105],[221,295],[189,313],[42,315],[-251,348],[-299,368],[29,415],[247,417],[-150,536],[-29,598],[6,79],[-221,264],[-68,328],[-87,365],[-152,559],[144,647],[167,107],[-277,317],[-33,470],[-120,484],[-150,563],[-76,602],[206,349],[-4,426],[208,445],[162,524],[-25,303],[188,336],[193,155],[-31,196],[95,457],[119,588],[77,78],[11,223],[-248,321],[175,326],[-67,335],[115,530],[-297,388],[-21,397],[37,496],[76,162],[113,180],[110,194],[26,212],[117,426],[31,444],[171,73],[-65,221],[159,328],[-3,398],[-21,413],[-148,452],[-42,499],[8,646],[249,627],[2,131],[58,135],[271,193],[-213,237],[82,365],[286,494],[45,158],[-51,181],[-202,312],[210,476],[-123,594],[9,242],[-72,403],[-152,544],[48,586],[-68,489],[-163,333],[-9,410],[-53,468],[245,484],[74,507],[-47,77],[82,118],[23,121],[47,132],[-189,337],[247,481],[-150,567],[21,418],[36,588],[-62,97],[-95,169],[-196,211],[1,292],[51,133],[-220,308],[-139,413],[103,516],[88,128],[-206,187],[228,481],[70,519],[265,571],[205,625],[65,105],[-252,422],[20,124],[-64,193],[94,193],[-107,395],[-131,403],[-234,474],[42,555],[-24,597],[164,649],[76,158],[-229,306],[-147,574],[-85,616],[-257,385],[-20,389],[-211,408],[190,101],[-160,136],[-161,164],[-226,192],[260,580],[153,98],[-184,405],[30,527],[51,542]];
+
 const pts=[],ice=[.67,.80,1],moon=[.87,.94,1],blue=[.32,.62,1],gold=[1,.67,.31],red=[1,.295,.41],pink=[1,.48,.53];
 function dot(x,y,z,color,size,power,kind=0){
  pts.push({x,y,z,c:color,s:size,b:power,k:kind,n:rand(),a:rand(),h:rand(),d:rand()})
@@ -189,8 +189,7 @@ function build(){
 build();
 const N=pts.length;
 for(let i=0;i<N;i++){
- let p=pts[i],idx=(i*79)%constellation.length,pt=constellation[idx];
- p.mx=pt[0]+gauss()*1.9;p.my=pt[1]+gauss()*1.9;p.id=idx;
+ let p=pts[i];gauss();gauss();
  p.sx=gauss()*1130;p.sy=360+gauss()*770;
  p.ex=gauss()*475;p.ey=360+gauss()*525;p.phase=p.n*TAU;
 }
@@ -250,11 +249,196 @@ let n=0;
 function point(x,y,s,col,b,glow=0){
  V[n++]=x*D;V[n++]=y*D;V[n++]=s;V[n++]=col[0]*b;V[n++]=col[1]*b;V[n++]=col[2]*b;V[n++]=glow
 }
-function particleTree(t,m,Z){
+// Three scenes share the tree's particles. Coordinates are in the tree's 720-unit space.
+let act=0,magic=0,cinema=false;
+const durations=[5.65,6.2,6.8],names=['六角雪晶','星环','烟花'];
+const crystal=new Float32Array(N*4),planet=new Float32Array(N*4);
+const bright=[1,.96,.87],frost=[.43,.86,1],orchid=[.86,.52,1],flame=[1,.38,.18],plum=[1,.33,.55];
+function makeTargets(){
+ const ribs=[];let span=0;
+ function rib(x,y,u,v,weight=1){
+  span+=Math.hypot(u-x,v-y)*weight;ribs.push([span,x,y,u,v,weight])
+ }
+ // A sixfold hexagonal plate with nested arrowhead facets and fern-like side arms.
+ rib(0,12,0,220,1.8);
+ for(let sign of [-1,1]){
+  const line=(a,b,c,d,w)=>rib(a*sign,b,c*sign,d,w);
+  line(0,9,22,39);line(22,39,0,69);line(0,22,12,40,.54);line(12,40,0,55,.54);
+  line(0,77,43,43,1.2);line(43,43,57,33,1.1);
+  line(0,100,51,65);line(51,65,77,45);
+  line(46,67,45,94,.67);line(45,94,74,105,.68);
+  line(0,117,74,174,1.18);line(0,133,64,181,.83);
+  line(0,154,41,189,1.24);line(0,168,33,196,.66);
+  line(0,171,12,203);line(12,203,0,231);
+  line(0,94,7,117,.64);line(7,117,0,144,.64);
+  line(24,135,25,158,.6);line(49,155,70,149,.8);
+  line(39,146,42,170,.53);line(60,164,79,160,.5);
+  line(0,75,14,86,.64);line(14,86,0,99,.64);
+  line(22,39,46,27,.69);line(43,43,64,60,.65);
+ }
+ for(let i=0;i<N;i++){
+  let p=pts[i],j=i*4,a=TAU*floor(6*p.n)/6,q=p.h*span;
+  if(i%10<5){
+   let k=0;while(q>ribs[k][0])k++;
+   const [end,x,y,u,v,w]=ribs[k],d=(end-q)/(end-(k?ribs[k-1][0]:0)),r=p.a<.18?9:1.9;
+   let h=x+(u-x)*d+gauss()*r,l=y+(v-y)*d+gauss()*r;
+   crystal[j]=cos(a)*h+sin(a)*l;crystal[j+1]=sin(a)*h-cos(a)*l;
+   crystal[j+2]=gauss()*3;crystal[j+3]=(.28+.76*p.d*p.d)*(p.a<.18?.36:1);
+  }else{
+   let r=37+340*sqrt(p.a);
+   crystal[j]=cos(p.phase)*r;crystal[j+1]=sin(p.phase)*r;
+   crystal[j+2]=gauss()*180;crystal[j+3]=p.d**7*.24;
+  }
+  if(i%10<6){
+   const l=2*p.n-1,r=108*sqrt(1-l*l);
+   planet[j]=cos(p.phase*13+p.h*TAU)*r;planet[j+1]=l*108;planet[j+2]=sin(p.phase*13+p.h*TAU)*r;
+   planet[j+3]=.57+.21*sin(l*21)+.12*sin(l*49+sin(p.h*6.28)*.17)+.09*sin(l*108)+.09*sin(l*314)
+  }else{
+   let r=p.h<.09?136+11*p.a:p.h<.54?151+29*p.a:p.h<.6?184+3*p.a:p.h<.92?195+19*p.a:226+3*p.a;
+   planet[j]=cos(p.phase)*r;planet[j+1]=gauss()*1.15;planet[j+2]=sin(p.phase)*r;
+   planet[j+3]=(.48+.23*cos(r*1.6)+.1*sin(r*3.3))*(r<148?.47:1)
+  }
+ }
+}
+makeTargets();
+function transformState(m){
+ const remain=durations[act]-m;
+ magic=m<0?0:smooth(0,.88,m)*smooth(0,.97,remain);
+ const mix=m<0?0:smooth(.04,1.62,m)*smooth(0,1.58,remain);
+ let turn=act===0?.22*(m-2.72)+.56*(1-mix):-.37+.043*sin(m*1.3);
+ let spin=m*.53,tilt=act===0?.18*sin(2*m):.28+.065*sin(1.35*m);
+ return {mix,c:cos(turn),s:sin(turn),w:sin(tilt),e:cos(tilt),sc:cos(spin),ss:sin(spin),
+ rc:cos(spin*1.23),rs:sin(spin*1.23),scale:min(1.14,W/(L*508)),pulse:sin(mix*PI)}
+}
+function flare(g,x,y,r,a,color){
+ if(a<=0||r<=0)return;
+ g.save();g.globalAlpha=min(1,a);glint(g,x,y,r*1.8,color,.65);
+ g.translate(x,y);g.beginPath();g.moveTo(0,-r);
+ for(let i=0;i<4;i++){g.bezierCurveTo(r*.03,-r*.12,r*.12,-r*.03,r,0);g.rotate(PI*.5)}
+ g.fillStyle='#fffbf3';g.fill();g.restore()
+}
+function celestial(g,t,m,z,tr){
+ const a=tr.mix,c=rose?'255,156,207':'122,206,255',r=tr.scale*z;
+ if(a<.01)return;
+ g.save();g.translate(X,Y);g.scale(r,r);g.globalCompositeOperation='lighter';
+ if(act===0){
+  g.rotate(Math.atan2(tr.s,tr.c));g.scale(1,tr.e);
+  glint(g,0,0,134,c,.19*a);
+  for(let i=0;i<6;i++){
+   g.rotate(PI/3);flare(g,0,-230,9+3*sin(4*m+i),a*a,c);
+   flare(g,0,-100,5+2*sin(4*m-i),a*a*.85,c)
+  }
+  flare(g,0,0,21+5*cos(m*4),a,c);
+  for(let k=0;k<2;k++){
+   const u=clamp((m-.86-k*1.42)/1.8);
+   g.strokeStyle='rgba('+c+','+(.31*a*sin(PI*u))+')';g.lineWidth=.9;g.beginPath();g.arc(0,0,304*u,0,TAU);g.stroke()
+  }
+ }else{
+  g.rotate(Math.atan2(tr.s,tr.c));
+  g.globalAlpha=a*a;
+  for(let k=0;k<3;k++){
+   let radius=[151,187,228][k];g.lineWidth=.78;
+   g.strokeStyle='rgba(255,224,188,'+(.45-k*.08)+')';
+   g.beginPath();g.ellipse(0,0,radius,radius*tr.w,0,0,PI);g.stroke()
+  }
+  g.save();g.beginPath();g.arc(0,0,107,0,TAU);g.clip();
+  glint(g,-68,-72,172,c,.14*a);
+  g.restore();
+  const grad=g.createLinearGradient(-92,-86,96,65);
+  grad.addColorStop(0,'rgba('+c+',.97)');grad.addColorStop(.62,'rgba('+c+',.04)');
+  g.strokeStyle=grad;g.lineWidth=1.55;g.beginPath();g.arc(0,0,108,0,TAU);g.stroke();
+  flare(g,-77,-76,17,.97*a*a,c);
+  for(let i=0;i<2;i++){
+   let theta=.96*m+PI*i,xx=cos(theta)*210,yy=sin(theta)*133;
+   let rad=i?7.2:11.8;
+   glint(g,xx,yy,3*rad,c,.25*a);let gr=g.createRadialGradient(xx-rad*.56,yy-rad*.53,.25,xx,yy,rad);
+   gr.addColorStop(0,'white');gr.addColorStop(.41,'rgb('+c+')');gr.addColorStop(1,'rgba('+c+',.11)');
+   g.fillStyle=gr;g.beginPath();g.arc(xx,yy,rad,0,TAU);g.fill()
+  }
+ }
+ g.restore()
+}
+const comets=[];
+function shootingStar(x,y,now,dir=1){
+ if(still)return;
+ comets.push({x,y,born:now,dir});if(comets.length>8)comets.shift()
+}
+function skyTrails(g,t){
+ if(!still&&t>8&&t>nextStreak){nextStreak=t+8+rand()*6;shootingStar(W*(.15+.7*rand()),H*(.13+.15*rand()),t,rand()>.5?1:-1)}
+ for(let i=comets.length-1;i>=0;i--){
+  let s=comets[i],u=(t-s.born)/1.48;if(u>1){comets.splice(i,1);continue}
+  const a=sin(PI*pow(u,.7)),r=min(W,H)*.74,xx=s.x+r*u*s.dir,yy=s.y+r*(.18*u+.16*u*u);
+  g.save();g.globalCompositeOperation='lighter';
+  const col=rose?'255,174,221':'158,222,255';
+  g.lineWidth=1.46;
+  let gr=g.createLinearGradient(s.x,s.y,xx,yy);gr.addColorStop(0,'rgba('+col+',0)');gr.addColorStop(.7,'rgba('+col+','+a*.42+')');gr.addColorStop(1,'rgba(255,253,239,'+a+')');g.strokeStyle=gr;
+  g.beginPath();g.moveTo(s.x,s.y);g.quadraticCurveTo((s.x+xx)*.5,s.y+r*.09*u,xx,yy);g.stroke();
+  flare(g,xx,yy,8*L+3,a,col);flare(g,s.x,s.y,17*L*(1-u),clamp(1-3*u),col);
+  for(let k=0;k<75;k++){
+   let [v,b,h,j]=dust[k],e=u*v;
+   g.globalAlpha=a*b*v;g.fillStyle='#fff3ec';g.fillRect(s.x+r*e*s.dir+(h-.5)*9,s.y+r*(.18*e+.16*e*e)+(j-.35)*28*(1-v),1.7,1.7)
+  }
+  g.restore()
+ }
+}
+let nextStreak=11.3;
+const shells=[
+ [.6,-.22,.3,.193,0],[1.18,.225,.242,.21,1],[1.94,-.06,.214,.191,2],
+ [2.85,.297,.374,.139,0],[3.04,-.302,.353,.142,1],[3.96,0,.251,.248,2],[4.65,-.19,.201,.125,0],[4.86,.227,.225,.137,1]
+];
+function fireworks(g,m,z){
+ const base=X,spread=min(W,H*1.48),size=min(H,W*1.05);
+ const cols=rose?['255,192,109','255,117,188','255,217,235']:['255,194,108','100,205,255','210,215,255'];
+ g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
+ for(let j=0;j<shells.length;j++){
+  const [when,h,y,r,k]=shells[j],dt=m-when;if(dt<-.56||dt>2)continue;
+  const xx=base+h*spread,yy=H*y,col=cols[k],rad=size*r;
+  const launch=clamp(1+dt/.56),sy=Y-287*z;
+  if(dt<.22){
+   let qx=X+(xx-X)*launch,qy=yy+(sy-yy)*(1-launch)**2;
+   let gr=g.createLinearGradient(X,sy,qx,qy);gr.addColorStop(0,'rgba('+col+',0)');gr.addColorStop(1,'rgba('+col+',.94)');
+   g.globalAlpha=1-smooth(0,.22,dt);g.strokeStyle=gr;g.lineWidth=1.25;g.beginPath();g.moveTo(X,sy);g.quadraticCurveTo((X+qx)/2,yy+(sy-yy)*(1-launch),qx,qy);g.stroke();
+   flare(g,qx,qy,10*L,g.globalAlpha,col)
+  }
+  if(dt<=0)continue;
+  glint(g,xx,yy,rad*(.48+dt*.6),col,.37*Math.exp(-3.4*dt));
+  flare(g,xx,yy,rad*.28,Math.exp(-9*dt),col);
+  const count=k===2?185:133;
+  for(let i=0;i<count;i++){
+   const [u,v,w,b]=dust[i+j*192],theta=TAU*(i+u*.78)/count,vel=rad*(.61+.56*sqrt(v))*(i%4===1?.52:1),vx=cos(theta)*vel,vy=sin(theta)*vel;
+   const life=1.14+w*1.05,fade=1-smooth(.26,life,dt);if(fade<.006)continue;
+   const now=1-Math.exp(-2.45*dt),px=xx+vx*now,py=yy+vy*now+rad*.24*dt*dt;
+   const length=.205+v*.34;
+   g.lineWidth=max(.56,L*(.73+b));g.strokeStyle='rgb('+col+')';
+   for(let h=0;h<4;h++){
+    let t1=max(0,dt-length*h/4),t2=max(0,t1-length/4);
+    g.globalAlpha=fade*(.8-.198*h)*(.4+.6*b);
+    g.beginPath();g.moveTo(xx+vx*(1-Math.exp(-2.45*t1)),yy+vy*(1-Math.exp(-2.45*t1))+rad*.24*t1*t1);
+    g.lineTo(xx+vx*(1-Math.exp(-2.45*t2)),yy+vy*(1-Math.exp(-2.45*t2))+rad*.24*t2*t2);g.stroke()
+   }
+   g.globalAlpha=fade*(.75+.25*cos(38*dt+w*56));g.fillStyle=i%4?'rgb('+col+')':'#fffbeb';
+   const sr=max(1.2,L*(1.8+b*1.6));g.fillRect(px,py,sr,sr);
+   if(i%5===0)glint(g,px,py,sr*4,col,.59)
+   if(i%3===0){
+    for(let l=0;l<7;l++){
+     const f=max(0,dt-(l+1)*(.052+.053*b)),travel=1-Math.exp(-2.45*f);
+     if(f<=0)break;
+     g.globalAlpha=fade*(1-l*.133)*(.36+.59*cos(54*dt+i+l)**2);
+     const sz=sr*(.34+.36*w);
+     g.fillStyle=l%2?'#ffe5aa':'#fff9f4';
+     g.fillRect(xx+vx*travel+3*sin(l*52+i),yy+vy*travel+rad*.19*f*f+(dt-f)*rad*.13,sz,sz)
+    }
+   }
+  }
+  g.globalAlpha=1
+ }
+ g.restore()
+}
+
+function particleTree(t,m,Z,tr){
  n=0;
  let ca=cos(angle),sa=sin(angle),front=(t-2.82)*151+98,amp=smooth(0,1.35,t),sc=max(1.05,pow(Z,.79)*D*1.48),ph=(t*1170)|0;
- const a=m<0?0:smooth(0,1,m)*(1-smooth(3.05,4.55,m)),u=smooth(.65,1.85,m)*(1-smooth(2.55,3.55,m));
- const sw=sin(a*PI),sm=sin(u*PI),sz=portrait?min(1,W/(640*Z)):.95;
+ const a=act===2?0:tr.mix;
  for(let i=0;i<N;i++){
   const p=pts[i];
   let x=ca*p.x-sa*p.z,z=p.z*ca+p.x*sa,y=p.y,depth=1+z*.00029;
@@ -280,17 +464,47 @@ function particleTree(t,m,Z){
    b*=(1-flow*wet*.93)*(1-flow*.77*(1-smooth(.52,1,g))); if(g<.72){c=ice;k=0;s=sc*(.69+p.d*.78)}
   }
   if(a>0){
-   const f=clamp(a*1.45-.45*p.d),g=clamp(u*1.45-.45*p.h);
-   x=x*(1-f)+f*(p.ex*(1-g)+p.mx*sz*g)+sw*75*sin(t*4+p.phase);
-   y=y*(1-f)+f*(p.ey*(1-g)+((p.my-360)*sz+360)*g)+sm*(p.n-.5)*175;
-   b=b*(1-f)+f*(.105+.29*flashes[(i*37+ph)&4095])*(1-g);
-   if(f>.35){c=ice;s=sc*p.s*.83;k=0}
-   if(g>0&&i<constellation.length*3){
-    b+=g*(.36+1.06*(1-p.id/constellation.length));s=sc*(.94+p.d*.72);
-    if(i<constellation.length&&p.id<310){s=Z*D*(14+13*p.d);k=1}
+   const f=smooth(.16*p.d,.84+.16*p.d,a),j=i*4;
+   let tx,ty,tz,light=0,shade;
+   if(act===0){
+    tx=crystal[j];ty=crystal[j+1]*tr.e-crystal[j+2]*tr.w;
+    tz=crystal[j+2]*tr.e+crystal[j+1]*tr.w;
+    light=crystal[j+3]*flashes[(ph+i*31)&4095];
+    if(i%10>=5){const q=tx;tx=tx*tr.sc-ty*tr.ss;ty=q*tr.ss+ty*tr.sc}
+    shade=p.a<.3?moon:(p.a<.39?bright:ice)
+   }else{
+    const shell=i%10<6,co=shell?tr.sc:tr.rc,si=shell?tr.ss:tr.rs;
+    tx=planet[j]*co-planet[j+2]*si;
+    const q=planet[j+2]*co+planet[j]*si;
+    ty=planet[j+1]*tr.e+q*tr.w;tz=q*tr.e-planet[j+1]*tr.w;
+    let r2=tx*tx+ty*ty;
+    if(shell){
+     let lit=clamp((tz*.48-tx*.55-ty*.86)/108);
+     light=(.054+lit*.85+.44*clamp((r2-10500)/1164))*planet[j+3]*(tz<0?.13:1);
+     if(ty>0&&ty>tr.w*126&&ty<tr.w*210)light*=.6;
+     shade=p.d<.21?moon:p.d<.3?bright:ice;
+    }else{
+     light=planet[j+3]*(tz<0&&r2<11664?0:1);shade=p.h<.54?ice:(p.h<.92?bright:moon)
+    }
+    light*=flashes[(i*339+ph)&4095]
    }
-   if(b<.015)continue;
+   const scale=tr.scale*(1+tz*.00041);
+   let dx=(tx*tr.c-ty*tr.s)*scale,dy=(tx*tr.s+ty*tr.c)*scale;
+   const swirl=4*f*(1-f),path=sin(p.phase+t*1.34)*p.a;
+   x+=(dx-x)*f+swirl*(p.ex*.48+path*89);
+   y+=(dy+360-y)*f+swirl*(p.ey-360)*.57;
+   b=b*(1-f)+light*f;
+   b*=1-.48*swirl;
+   if(f>.32){
+    c=shade;k=0;s=sc*(.51+p.a*.65);
+    if(i%177===0&&light>.2){k=1;s=Z*D*(12+p.h*12);b*=1.46}
+   }
+   if(b<.019)continue
   }
+  if(act===2&&magic>0&&m>=0){
+    b*=1+.5*magic*max(0,cos(y*.017-m*5));
+  }
+
   point(X+x*Z,Y+(y-360)*Z,max(1,s),c,b,k);
  }
  render(n)
@@ -330,14 +544,14 @@ function background(t,light){
   g.fillStyle='rgba(191,219,255,'+(v*(.16+.65*d)*(y>.49?.5:1))+')';
   let u=.65+r*1.23;g.fillRect(x*W,((y+t*.0013*d)%1)*H,u,u)
  }
- g.save();g.translate(X,Y+311*L*zoom);g.scale(1,.143);glint(g,0,0,175*L*zoom,rose?'208,99,165':'55,144,168',.15*smooth(5.7,7,t));g.restore();
+ g.save();g.translate(X,Y+311*L*zoom);g.scale(1,.143);glint(g,0,0,175*L*zoom,rose?'208,99,165':'55,144,168',.15*(1-magic)*smooth(5.7,7,t));g.restore();
 }
 
 const vertices=Array.from({length:11},(_,i)=>{const a=i*PI/5,r=i%2?13.4:31;return [sin(a)*r,-cos(a)*r]});
 const dust=Array.from({length:1600},()=>[rand(),rand(),rand(),rand()]);
 function crown(t,m,Z){
- const g=fx,A=smooth(6.1,6.92,t)*(m<0?1:1-smooth(0,.36,m)+smooth(3.96,4.56,m)),sy=Y-287*Z;
- star.style.cssText='left:'+X+'px;top:'+sy+'px;width:'+Z*75+'px;height:'+Z*75+'px';star.disabled=A<.62;
+ const g=fx,A=smooth(6.1,6.92,t)*(m<0||act===2?1:1-magic),sy=Y-287*Z;
+ star.style.cssText='left:'+X+'px;top:'+sy+'px;width:'+Z*75+'px;height:'+Z*75+'px';star.disabled=A<.62||m>=0;
  if(!A)return;
  g.save();g.translate(X,sy);g.scale(Z,Z);g.globalAlpha=A;
  glint(g,0,0,71,rose?'255,127,193':'166,208,255',.21+.07*sin(2*t));glint(g,0,0,43,rose?'255,198,216':'243,246,255',.25);
@@ -348,7 +562,7 @@ function crown(t,m,Z){
  }
  g.strokeStyle=rose?'#ffe0ed':'#fffbe3';g.globalAlpha=A*.8;g.lineWidth=.76;
  g.beginPath();vertices.forEach(([x,y])=>g.lineTo(x,y));g.stroke();
- if(t<8.92){
+ if(m<0&&t<8.92){
   let k=clamp((t-6.38)/2.5);g.fillStyle='#ffe7bb';
   for(const [r,d,h,b] of dust){
    const f=k-(1-d)*.31;if(f<0)continue;
@@ -356,9 +570,14 @@ function crown(t,m,Z){
    g.globalAlpha=.65*d*(1-k)*h;g.fillRect(cos(a)*radius+2*h,sin(a)*radius*.19+b*4,1.5,1.5)
   }
  }
- if(!wishes&&t>7.45){
-  g.globalAlpha=.69*A*smooth(7.45,8.3,t);g.lineWidth=1.03;g.translate(sin(t*2)*3,0);
-  g.beginPath();g.moveTo(113,40);g.bezierCurveTo(85,39,59,23,39,5);g.lineTo(53,6);g.moveTo(39,5);g.lineTo(46,17);g.stroke()
+ if(!cinema&&m<0&&t>7.45){
+  const v=((t-7.45)%2.55)/2.55;
+  g.globalAlpha=A*(1-v)*.52;g.lineWidth=.9;g.beginPath();g.arc(0,0,31+v*19,0,TAU);g.stroke();
+  if(wishes<3){
+   g.globalAlpha=.84*A*smooth(7.45,8.24,t);
+   g.font=(max(13,13*Z)/Z)+'px "Songti SC",SimSun,serif';g.fillStyle='#ffefdc';g.textBaseline='middle';
+   g.fillText(!wishes?'轻点星星':'再点一下',53,1)
+  }
  }
  g.restore()
 }
@@ -376,7 +595,7 @@ function greeting(t){
  let w=portrait?min(W*.77,H*.41):min(W*.31,H*.56),ratio=w/labelW,x=portrait?X:W*.819,y=portrait?Y+L*348+(H-Y-L*348)*.37:H*.423;
  const g=fx;
  g.save();g.translate(x-w/2,y-ratio*154);g.fillStyle=rose?'#ffdcf0':'#fff8ec';
- const opacity=portrait?(1-smooth(1.01,1.15,zoom))*(spell<0?1:1-smooth(0,.5,t-spell)+smooth(4.25,4.75,t-spell)):(1-smooth(1.22,1.55,zoom));
+ const opacity=portrait?(1-smooth(1.01,1.15,zoom))*(cinema?1:1-magic):(1-smooth(1.22,1.55,zoom))*(1-magic);
  for(let [u,v,r,d] of lettering){
   if(u>k*(labelW+96))break;
   const f=clamp(1-(k*(labelW+96)-u)/96),s=max(.42,ratio*3.18)*(.48+d);
@@ -404,20 +623,21 @@ let wishes=0;
 const notes=['圣诞节快乐','平安喜乐','万事胜意'];
 function scatter(){
  if(age<6.6||spell>=0)return;
- spell=age;wanted=1;message.textContent=notes[wishes++%notes.length];
+ act=wishes++%3;spell=age;wanted=1;message.textContent=notes[act];
+ star.title='轻点星星 · '+names[wishes%3];star.setAttribute('aria-label',star.title);
 }
 star.onclick=scatter;
-let pointers=new Map(),dist=0;
+let pointers=new Map(),dist=0,tap=null;
 function gap(){let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 function rescale(value){wanted=max(.46,min(1.68,value))}
 scene.onpointerdown=e=>{
  if(e.target===star)return;
  scene.setPointerCapture(e.pointerId);scene.classList.add('drag');
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,t:e.timeStamp});speed=0;
- if(pointers.size===2)dist=gap()
+ tap=pointers.size===1?[e.clientX,e.clientY,age]:null;if(pointers.size===2)dist=gap()
 };
 scene.onpointermove=e=>{
- const p=pointers.get(e.pointerId);if(!p)return;
+ const p=pointers.get(e.pointerId);if(!p)return;if(tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>9)tap=null;
  let dx=e.clientX-p.x,dt=e.timeStamp-p.t;p.x=e.clientX;p.y=e.clientY;p.t=e.timeStamp;
  if(pointers.size===2){const d=gap();if(dist>0)rescale(wanted*d/dist);dist=d}
  else if(pointers.size===1){
@@ -426,7 +646,8 @@ scene.onpointermove=e=>{
 };
 scene.onpointerup=scene.onpointercancel=scene.onlostpointercapture=e=>{
  let p=pointers.get(e.pointerId);if(p&&e.timeStamp-p.t>115)speed=0;
- pointers.delete(e.pointerId);if(!pointers.size)scene.classList.remove('drag')
+ if(p&&tap&&e.type==='pointerup'&&age-tap[2]<.6)shootingStar(tap[0],tap[1],age,tap[0]<X?1:-1);
+ tap=null;pointers.delete(e.pointerId);if(!pointers.size)scene.classList.remove('drag')
 };
 scene.addEventListener('wheel',e=>{e.preventDefault();rescale(wanted*Math.exp(-e.deltaY*.0011))},{passive:false});
 scene.ondblclick=e=>{if(e.target!==star)wanted=1};
@@ -437,15 +658,22 @@ music.onclick=async()=>{
 };
 song.onplay=song.onpause=()=>{music.setAttribute('aria-pressed',String(!song.paused));music.querySelector('span').textContent=song.paused?'开启音乐':'关闭音乐'};
 $('replay').onclick=()=>{
- age=angle=speed=last=wishes=0;zoom=wanted=1;spell=-1;prev='';lastSky=-9;message.textContent='';if(!song.paused)song.currentTime=0
+ comets.length=0;nextStreak=11.3;act=magic=0;star.title='轻点星星 · 六角雪晶';star.setAttribute('aria-label',star.title);age=angle=speed=last=wishes=0;zoom=wanted=1;spell=-1;prev='';lastSky=-9;message.textContent='';if(!song.paused)song.currentTime=0
 };
 function paint(t,m){
- if(t-lastSky>.082||lastSky>t){background(t,smooth(6.72,8.61,t));lastSky=t}
- const Z=zoom*L;
- fx.clearRect(0,0,W,H);particleTree(t,m,Z);crown(t,m,Z);greeting(t);type(t);
+ const tr=transformState(m),show=act===2?magic:0,normalY=Y;
+ if(t-lastSky>.082||lastSky>t){background(t,smooth(6.72,8.61,t)*(1-.80*magic));lastSky=t}
+ const Z=L*(zoom*(1-magic)+magic)*(1-.34*show);
+ Y+=L*99*show;
+ fx.clearRect(0,0,W,H);particleTree(t,m,Z,tr);crown(t,m,Z);
  if(m>=0){
-  message.style.opacity=smooth(.15,1.1,m)*(1-smooth(3.65,4.78,m));
-  if(m>4.8){message.textContent='';spell=-1}
+   if(act===2)fireworks(fx,m,Z);else celestial(fx,t,m,Z,tr)
+ }
+ Y=normalY;skyTrails(fx,t);greeting(t);type(t);
+ code.style.opacity=smooth(0,.42,t)*(1-smooth(1.26,1.63,zoom))*(1-magic);
+ if(m>=0){
+  message.style.opacity=smooth(.32,1.24,m)*smooth(.52,1.32,durations[act]-m);
+  if(m>durations[act]){message.textContent='';spell=-1}
  }
 }
 function frame(ms){
